@@ -30,7 +30,7 @@ export const EditionListAndTransferCell: React.FC<
 
   return (
     <Tooltip
-      label={`You do not own at least 1. Your balance: ${balance?.toString()}`}
+      label={`You do not own at least 1 NFT. Your balance: ${balance?.toString()}`}
       isDisabled={ownsAtLeastOne}
     >
       <Box>
