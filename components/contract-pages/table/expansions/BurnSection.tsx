@@ -19,8 +19,8 @@ export const BurnSection: React.FC<IBurnSection> = ({ contract, tokenId }) => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<{ to: string; amount: string }>({
-    defaultValues: { to: "", amount: "1" },
+  } = useForm<{ amount: string }>({
+    defaultValues: { amount: "1" },
   });
 
   const burn = useBurnMutation(contract);
@@ -56,13 +56,16 @@ export const BurnSection: React.FC<IBurnSection> = ({ contract, tokenId }) => {
         <Stack align="center">
           <Stack spacing={6} w="100%" direction={{ base: "column", md: "row" }}>
             {requiresAmount && (
-              <FormControl isRequired={requiresAmount} isInvalid={!!errors.to}>
+              <FormControl
+                isRequired={requiresAmount}
+                isInvalid={!!errors.amount}
+              >
                 <FormLabel>Amount</FormLabel>
                 <Input placeholder={"1"} {...register("amount")} />
                 <FormHelperText>
                   How many would you like to burn?
                 </FormHelperText>
-                <FormErrorMessage>{errors.to?.message}</FormErrorMessage>
+                <FormErrorMessage>{errors.amount?.message}</FormErrorMessage>
               </FormControl>
             )}
           </Stack>
