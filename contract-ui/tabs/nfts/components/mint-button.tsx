@@ -1,6 +1,6 @@
 import { NFTMintForm } from "./mint-form";
 import { Icon, useDisclosure } from "@chakra-ui/react";
-import { NFTContract } from "@thirdweb-dev/react";
+import { NFTContract, useMintNFT } from "@thirdweb-dev/react";
 import { extensionDetectedState } from "components/buttons/ExtensionDetectButton";
 import React from "react";
 import { FiPlus } from "react-icons/fi";
@@ -15,11 +15,16 @@ export const NFTMintButton: React.FC<NFTMintButtonProps> = ({
   ...restButtonProps
 }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const mutation = useMintNFT(contract);
 
   const detectedState = extensionDetectedState({
     contract,
     feature: ["ERC721Mintable", "ERC1155Mintable"],
   });
+
+  if (detectedState !== "enabled") {
+    return null;
+  }
 
   return (
     <>
@@ -30,18 +35,16 @@ export const NFTMintButton: React.FC<NFTMintButtonProps> = ({
         onClose={onClose}
         isOpen={isOpen}
       >
-        <NFTMintForm contract={contract} />
+        <NFTMintForm contract={contract} mintMutation={mutation} />
       </Drawer>
-      {detectedState === "enabled" && (
-        <Button
-          colorScheme="primary"
-          leftIcon={<Icon as={FiPlus} />}
-          {...restButtonProps}
-          onClick={onOpen}
-        >
-          Mint
-        </Button>
-      )}
+      <Button
+        colorScheme="primary"
+        leftIcon={<Icon as={FiPlus} />}
+        {...restButtonProps}
+        onClick={onOpen}
+      >
+        Mint
+      </Button>
     </>
   );
 };
