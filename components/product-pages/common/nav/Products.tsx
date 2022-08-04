@@ -44,7 +44,7 @@ export const PRODUCTS: IProduct[] = [
     name: "Auth",
     label: "auth",
     description: "Simple web3 login",
-    link: "/authentication",
+    link: "/auth",
     icon: require("public/assets/tw-icons/access-nft.png"),
   },
   {
