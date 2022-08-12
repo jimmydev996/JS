@@ -59,13 +59,13 @@ export const TokenTransferForm: React.FC<TokenTransferFormProps> = ({
               <FormHelperText>Enter the address to transfer to.</FormHelperText>
               <FormErrorMessage>{errors.to?.message}</FormErrorMessage>
             </FormControl>
-            <FormControl isRequired isInvalid={!!errors.to}>
+            <FormControl isRequired isInvalid={!!errors.amount}>
               <FormLabel>Amount</FormLabel>
               <Input placeholder="1" {...register("amount")} />
               <FormHelperText>
                 How many would you like to transfer?
               </FormHelperText>
-              <FormErrorMessage>{errors.to?.message}</FormErrorMessage>
+              <FormErrorMessage>{errors.amount?.message}</FormErrorMessage>
             </FormControl>
           </Stack>
         </Stack>
