@@ -1,94 +1,190 @@
-import { Aurora } from "../Aurora";
 import {
-  Box,
+  Container,
   Flex,
-  LightMode,
-  List,
-  ListIcon,
-  ListItem,
   SimpleGrid,
+  Center,
+  Icon,
+  Box,
 } from "@chakra-ui/react";
-import { HomepageSection } from "components/product-pages/homepage/HomepageSection";
-import { GeneralCta } from "components/shared/GeneralCta";
-import { FiCheck } from "react-icons/fi";
-import { Heading, Text } from "tw-components";
+import { IoCheckmarkCircle } from "react-icons/io5";
+import {
+  TrackedLinkButton,
+  Heading,
+  Card,
+  Text,
+  TrackedLink,
+} from "tw-components";
 
-export const PricingSection = () => {
+interface PricingSectionProps {
+  TRACKING_CATEGORY: string;
+  onHomepage?: boolean;
+}
+
+export const PricingSection: React.FC<PricingSectionProps> = ({
+  TRACKING_CATEGORY,
+  onHomepage,
+}) => {
   return (
-    <HomepageSection id="pricing">
-      <Aurora
-        pos={{ left: "80%", top: "40%" }}
-        size={{ width: "1400px", height: "1400px" }}
-        color="hsl(289deg 78% 30% / 35%)"
-      />
-
-      <SimpleGrid
-        py={{ base: 12, lg: 24 }}
-        columns={{ base: 1, lg: 2 }}
-        spacing={{ base: 6, md: 8 }}
-        alignItems="center"
-      >
-        <Flex gap={{ base: 6, md: 8 }} flexDir="column">
-          <Heading size="display.sm" textAlign={{ base: "center", md: "left" }}>
-            Transparent pricing. No hidden fees.
-            <br />
-          </Heading>
-          <Text
-            size="body.xl"
-            fontStyle="italic"
-            textAlign={{ base: "center", md: "left" }}
-            color="whiteAlpha.700"
-          >
-            We may introduce optional advanced features which you can decide to
-            pay for in the future. We will always be transparent and clear about
-            any paid features up front.
-          </Text>
-        </Flex>
-        <Box
-          p={12}
-          borderRadius="lg"
-          backgroundColor="#0000004d"
-          boxShadow="0 0 0 1px hsl(0deg 0% 100% / 15%)"
-        >
+    <Container maxW="max-content">
+      <Flex flexDir="column" pt={{ base: 8, lg: 24 }} gap={{ base: 8, md: 16 }}>
+        <Flex flexDir="column" gap={6}>
           <Heading
-            bgGradient="linear(to-r, #FFB8E6, #8689E3)"
-            bgClip="text"
-            size="display.lg"
-            mb={6}
+            as={onHomepage ? "h2" : "h1"}
+            size={onHomepage ? "display.sm" : "display.md"}
+            textAlign="center"
+            px={{ base: 2, md: 0 }}
           >
-            Free.
+            Simple, transparent & flexible{" "}
+            <Box bgGradient="linear(to-r, #4DABEE, #692AC1)" bgClip="text">
+              pricing for every team.
+            </Box>
           </Heading>
-          <List
-            spacing={3}
-            display="flex"
-            flexDirection="column"
-            alignItems="start"
-            textAlign="left"
-            color="whiteAlpha.700"
-            mb={16}
+          {onHomepage && (
+            <Text textAlign="center" size="body.lg">
+              Learn more about{" "}
+              <TrackedLink
+                category={TRACKING_CATEGORY}
+                href="/pricing"
+                label="pricing-plans"
+                color="blue.500"
+              >
+                pricing plans
+              </TrackedLink>
+              .
+            </Text>
+          )}
+        </Flex>
+
+        <SimpleGrid columns={{ base: 1, md: 2 }} gap={8}>
+          <Card
+            as={Flex}
+            gap={10}
+            flexDir="column"
+            borderColor="gray.900"
+            p={{ base: 6, md: 10 }}
+            h="full"
+            maxH={{ base: "100%", md: "95%" }}
           >
-            <ListItem>
-              <ListIcon as={FiCheck} color="green.500" />
-              Zero fees on contract deployments
-            </ListItem>
-            <ListItem>
-              <ListIcon as={FiCheck} color="green.500" />
-              Zero fees on transactions
-            </ListItem>
-            <ListItem>
-              <ListIcon as={FiCheck} color="green.500" />
-              New features added every week
-            </ListItem>
-            <ListItem>
-              <ListIcon as={FiCheck} color="green.500" />
-              Save on gas fees with advanced optimizations
-            </ListItem>
-          </List>
-          <LightMode>
-            <GeneralCta title="Start building today" size="lg" w="100%" />
-          </LightMode>
-        </Box>
-      </SimpleGrid>
-    </HomepageSection>
+            <Flex flexDir="column" gap={8}>
+              <Flex flexDir="column" gap={4}>
+                <Heading as="h3" size="title.lg">
+                  Starter
+                </Heading>
+                <Text>
+                  Ideal for individuals and small teams <br /> who require basic
+                  features.
+                </Text>
+              </Flex>
+              <Flex alignItems="flex-end" gap={2}>
+                <Heading size="title.2xl" color="white">
+                  $0
+                </Heading>
+                <Heading size="title.sm" color="gray.800" mb={1}>
+                  / month
+                </Heading>
+              </Flex>
+            </Flex>
+            <Flex flexDir="column" gap={2}>
+              <CheckmarkItem text="RPCs & Storage Gateway" />
+              <CheckmarkItem text="Storage Pinning (First 50GB free)" />
+              <CheckmarkItem text="NFT Checkout" />
+              <CheckmarkItem text="Email Wallets" />
+              <CheckmarkItem text="Device Wallets" />
+              <CheckmarkItem text="Smart Wallets" />
+            </Flex>
+            <TrackedLinkButton
+              variant="outline"
+              borderColor="gray.900"
+              py={6}
+              category={TRACKING_CATEGORY}
+              label="starter"
+              href="/dashboard/settings/billing"
+            >
+              Get Started
+            </TrackedLinkButton>
+          </Card>
+          <Center mt={-2}>
+            <Center p={2} position="relative" mb={6}>
+              <Box
+                position="absolute"
+                bgGradient="linear(to-b, #4DABEE, #692AC1)"
+                top={0}
+                left={0}
+                bottom={0}
+                right={0}
+                borderRadius="3xl"
+                overflow="visible"
+                filter="blur(8px)"
+              />
+
+              <Card
+                zIndex={999}
+                background="black"
+                as={Flex}
+                gap={10}
+                flexDir="column"
+                borderColor="gray.900"
+                p={{ base: 6, md: 10 }}
+              >
+                <Flex flexDir="column" gap={8}>
+                  <Flex flexDir="column" gap={4}>
+                    <Heading as="h3" size="title.lg">
+                      Pro
+                    </Heading>
+                    <Text>
+                      Ideal for teams that require more <br />
+                      customization, SLAs, and support.
+                    </Text>
+                  </Flex>
+                  <Flex alignItems="flex-end" gap={2}>
+                    <Heading size="title.2xl" color="white">
+                      $999+
+                    </Heading>
+                    <Heading size="title.sm" color="gray.800" mb={1}>
+                      / month
+                    </Heading>
+                  </Flex>
+                </Flex>
+                <Flex flexDir="column" gap={2}>
+                  <Text color="white">
+                    Everything in Free Plan Bundle, plus:
+                  </Text>
+                  <CheckmarkItem text="Higher rate limits for RPC, Storage Gateway, and IPFS" />
+                  <CheckmarkItem text="Higher transaction limit for checkout" />
+                  <CheckmarkItem text="99.9% Infrastructure uptime SLAs" />
+                  <CheckmarkItem text="24 hour customer support SLAs" />
+                  <CheckmarkItem text="Dedicated Slack support channel" />
+                </Flex>
+                <TrackedLinkButton
+                  bgColor="white"
+                  _hover={{
+                    bgColor: "white",
+                    opacity: 0.8,
+                  }}
+                  color="black"
+                  py={6}
+                  category={TRACKING_CATEGORY}
+                  label="pro"
+                  href="/contact-us"
+                >
+                  Contact Sales
+                </TrackedLinkButton>
+              </Card>
+            </Center>
+          </Center>
+        </SimpleGrid>
+      </Flex>
+    </Container>
   );
 };
+
+interface CheckmarkItemProps {
+  text: string;
+}
+
+const CheckmarkItem: React.FC<CheckmarkItemProps> = ({ text }) => (
+  <Flex gap={2} alignItems="center">
+    <Icon as={IoCheckmarkCircle} boxSize={5} />{" "}
+    <Text color="gray.600">{text}</Text>
+  </Flex>
+);
