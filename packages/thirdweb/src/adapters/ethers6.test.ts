@@ -1,8 +1,7 @@
 import { describe, test, expect } from "vitest";
-import * as ethers6 from "ethers6";
 import { privateKeyAccount } from "../wallets/private-key.js";
 import { TEST_CLIENT } from "../../test/src/test-clients.js";
-import { toEthersSigner } from "./ethers6.js";
+import { ethers6Adapter } from "./ethers6.js";
 import { ANVIL_CHAIN } from "../../test/src/chains.js";
 
 const FAKE_PKEY =
@@ -15,23 +14,21 @@ const account = privateKeyAccount({
 
 describe("toEthersSigner", () => {
   test("should return an ethers 6 signer", async () => {
-    const signer = await toEthersSigner(
-      ethers6,
-      TEST_CLIENT,
+    const signer = await ethers6Adapter.signer.toEthers({
+      client: TEST_CLIENT,
       account,
-      ANVIL_CHAIN,
-    );
+      chain: ANVIL_CHAIN,
+    });
     expect(signer).toBeDefined();
     expect(signer.signMessage).toBeDefined();
   });
 
   test("should sign typed data", async () => {
-    const signer = await toEthersSigner(
-      ethers6,
-      TEST_CLIENT,
+    const signer = await ethers6Adapter.signer.toEthers({
+      client: TEST_CLIENT,
       account,
-      ANVIL_CHAIN,
-    );
+      chain: ANVIL_CHAIN,
+    });
     expect(signer.signTypedData).toBeDefined();
 
     // All properties on a domain are optional
