@@ -45,6 +45,7 @@ export function setClaimConditions(
           phases: options.phases,
           resetClaimEligibility: options.resetClaimEligibility,
           tokenId: options.tokenId,
+          tokenDecimals: 0,
         }),
       };
     },
