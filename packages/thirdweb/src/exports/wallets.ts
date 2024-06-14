@@ -1,6 +1,5 @@
 export {
   createWallet,
-  smartWallet,
   inAppWallet,
   /**
    * @deprecated use inAppWallet instead
@@ -8,6 +7,7 @@ export {
   inAppWallet as embeddedWallet,
   walletConnect,
 } from "../wallets/create-wallet.js";
+export { smartWallet } from "../wallets/smart/smart-wallet.js";
 
 export type { Wallet, Account } from "../wallets/interfaces/wallet.js";
 export type { ConnectionStatus } from "../wallets/manager/index.js";
