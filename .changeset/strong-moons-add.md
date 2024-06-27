@@ -1,5 +1,4 @@
 ---
-"@thirdweb-dev/react": patch
 "thirdweb": patch
 ---
 

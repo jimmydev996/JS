@@ -1,5 +1,4 @@
 ---
-"@thirdweb-dev/sdk": patch
 "thirdweb": patch
 ---
 
