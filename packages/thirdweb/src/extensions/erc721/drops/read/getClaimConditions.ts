@@ -2,7 +2,7 @@ import type { BaseTransactionOptions } from "../../../../transaction/types.js";
 import type { ClaimCondition } from "../../../../utils/extensions/drops/types.js";
 import * as SinglePhase from "../../__generated__/DropSinglePhase/read/claimCondition.js";
 import * as MultiPhase from "../../__generated__/IDrop/read/claimCondition.js";
-import * as ById from "../../__generated__/IDrop/read/getClaimConditionById.js";
+import * as MultiById from "../../__generated__/IDrop/read/getClaimConditionById.js";
 
 /**
  * Retrieves all claim conditions.
@@ -24,11 +24,11 @@ export async function getClaimConditions(
       const [startId, count] = await MultiPhase.claimCondition(options);
 
       const conditionPromises: Array<
-        ReturnType<typeof ById.getClaimConditionById>
+        ReturnType<typeof MultiById.getClaimConditionById>
       > = [];
       for (let i = startId; i < count; i++) {
         conditionPromises.push(
-          ById.getClaimConditionById({
+          MultiById.getClaimConditionById({
             ...options,
             conditionId: i,
           }),
@@ -88,6 +88,6 @@ export function isGetClaimConditionsSupported(availableSelectors: string[]) {
   // if multi phase is supported, return true
   return (
     MultiPhase.isClaimConditionSupported(availableSelectors) &&
-    ById.isGetClaimConditionByIdSupported(availableSelectors)
+    MultiById.isGetClaimConditionByIdSupported(availableSelectors)
   );
 }
