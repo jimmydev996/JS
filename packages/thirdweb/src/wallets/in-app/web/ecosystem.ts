@@ -65,20 +65,18 @@ export function ecosystemWallet(
   ...args: CreateWalletArgs<EcosystemWalletId>
 ): Wallet<EcosystemWalletId> {
   const [ecosystemId, createOptions] = args;
+  const ecosystem = {
+    id: ecosystemId,
+    partnerId: createOptions?.partnerId,
+  };
   return createInAppWallet({
-    ecosystem: {
-      id: ecosystemId,
-      partnerId: createOptions?.partnerId,
-    },
+    ecosystem,
     createOptions,
     connectorFactory: async (client: ThirdwebClient) => {
       const { InAppWebConnector } = await import("./lib/web-connector.js");
       return new InAppWebConnector({
         client,
-        ecosystem: {
-          id: ecosystemId,
-          partnerId: createOptions?.partnerId,
-        },
+        ecosystem,
       });
     },
   }) as Wallet<EcosystemWalletId>;
