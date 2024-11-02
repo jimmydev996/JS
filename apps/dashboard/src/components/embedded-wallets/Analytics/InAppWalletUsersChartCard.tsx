@@ -26,6 +26,7 @@ import { formatTickerNumber } from "../../../lib/format-utils";
 type ChartData = Record<string, number> & {
   time: string; // human readable date
 };
+const defaultLabel = "Unknown Auth";
 
 export function InAppWalletUsersChartCard(props: {
   inAppWalletStats: InAppWalletStats[];
@@ -47,18 +48,19 @@ export function InAppWalletUsersChartCard(props: {
       if (!chartData && stat.uniqueWalletsConnected > 0) {
         _chartDataMap.set(stat.date, {
           time: format(new Date(stat.date), "MMM dd"),
-          [authenticationMethod || "Unknown"]: stat.uniqueWalletsConnected,
+          [authenticationMethod || defaultLabel]: stat.uniqueWalletsConnected,
         } as ChartData);
       } else if (chartData) {
-        chartData[authenticationMethod || "Unknown"] =
-          (chartData[authenticationMethod || "Unknown"] || 0) +
+        chartData[authenticationMethod || defaultLabel] =
+          (chartData[authenticationMethod || defaultLabel] || 0) +
           stat.uniqueWalletsConnected;
       }
 
       authMethodToVolumeMap.set(
-        authenticationMethod || "Unknown",
+        authenticationMethod || defaultLabel,
         stat.uniqueWalletsConnected +
-          (authMethodToVolumeMap.get(authenticationMethod || "Unknown") || 0),
+          (authMethodToVolumeMap.get(authenticationMethod || defaultLabel) ||
+            0),
       );
     }
 
@@ -86,12 +88,14 @@ export function InAppWalletUsersChartCard(props: {
       };
     });
 
-    // Add Other
-    authMethodsToShow.push("others");
-    _chartConfig.others = {
-      label: "Others",
-      color: "hsl(var(--muted-foreground))",
-    };
+    if (authMethodsToShow.length > topChainsToShow) {
+      // Add Other
+      authMethodsToShow.push("others");
+      _chartConfig.others = {
+        label: "Others",
+        color: "hsl(var(--muted-foreground))",
+      };
+    }
 
     return {
       chartData: Array.from(_chartDataMap.values()).sort(
