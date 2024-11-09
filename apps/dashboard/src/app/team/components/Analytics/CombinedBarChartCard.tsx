@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
+import { toUSD } from "utils/number";
 import { BarChart } from "./BarChart";
 import { Stat } from "./Stat";
 
@@ -15,6 +16,8 @@ export function CombinedBarChartCard<
   chartConfig,
   data,
   activeChart,
+  queryKey,
+  isCurrency = false,
   aggregateFn = (data, key) =>
     data[data.length - 1]?.[key] as number | undefined,
   trendFn = (data, key) =>
@@ -29,12 +32,14 @@ export function CombinedBarChartCard<
   chartConfig: CombinedBarChartConfig<K>;
   data: { [key in T]: number | string }[];
   activeChart: K;
+  queryKey: string;
+  isCurrency?: boolean;
   aggregateFn?: (d: typeof data, key: K) => number | undefined;
   trendFn?: (d: typeof data, key: K) => number | undefined;
   existingQueryParams?: { [key: string]: string | string[] | undefined };
 }) {
   return (
-    <Card className="max-md:rounded-none">
+    <Card className="max-md:rounded-none max-md:border-r-0 max-md:border-l-0">
       <CardHeader className="flex flex-col items-stretch space-y-0 border-b p-0">
         {title && (
           <div className="flex flex-1 flex-col justify-center gap-1 p-6">
@@ -50,18 +55,22 @@ export function CombinedBarChartCard<
                   href={{
                     query: {
                       ...existingQueryParams,
-                      usersChart: key,
+                      [queryKey]: key,
                     },
                   }}
                   prefetch
                   scroll={false}
                   key={chart}
                   data-active={activeChart === chart}
-                  className="relative z-30 flex min-w-[200px] flex-1 flex-col justify-center gap-1 border-l first:border-l-none hover:bg-muted/50"
+                  className="relative z-30 flex min-w-[200px] flex-1 flex-col justify-center gap-1 border-l first:border-l-0 hover:bg-muted/50"
                 >
                   <Stat
                     label={chartConfig[key].label}
-                    value={aggregateFn(data, key) ?? "--"}
+                    value={
+                      isCurrency
+                        ? toUSD(aggregateFn(data, key) ?? 0)
+                        : (aggregateFn(data, key) ?? 0)
+                    }
                     trend={trendFn(data, key) || undefined}
                   />
                   <div
@@ -76,6 +85,7 @@ export function CombinedBarChartCard<
       </CardHeader>
       <CardContent className="px-2 sm:p-6 sm:pl-0">
         <BarChart
+          isCurrency={isCurrency}
           tooltipLabel={title}
           chartConfig={chartConfig}
           data={data}

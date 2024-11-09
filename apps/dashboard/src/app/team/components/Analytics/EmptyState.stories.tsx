@@ -3,7 +3,7 @@ import { BadgeContainer, mobileViewport } from "stories/utils";
 import { EmptyState } from "./EmptyState";
 
 const meta = {
-  title: "project/Overview/EmptyState",
+  title: "Analytics/EmptyState",
   component: Component,
   parameters: {
     layout: "centered",

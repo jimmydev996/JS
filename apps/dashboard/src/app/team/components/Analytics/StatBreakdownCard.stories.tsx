@@ -3,7 +3,7 @@ import { BadgeContainer, mobileViewport } from "stories/utils";
 import { StatBreakdownCard } from "./StatBreakdownCard";
 
 const meta = {
-  title: "project/Overview/StatBreakdownCard",
+  title: "Analytics/StatBreakdownCard",
   component: Component,
   parameters: {
     layout: "centered",
@@ -131,12 +131,7 @@ function Component() {
         <StatBreakdownCard
           title="Sponsored Gas"
           data={baseChartData}
-          formatter={(value) =>
-            new Intl.NumberFormat("en-US", {
-              style: "currency",
-              currency: "USD",
-            }).format(value)
-          }
+          isCurrency
         />
       </BadgeContainer>
 
@@ -144,21 +139,12 @@ function Component() {
         <StatBreakdownCard
           title="Network Distribution"
           data={manyRowsData}
-          formatter={(value) =>
-            new Intl.NumberFormat("en-US", {
-              style: "currency",
-              currency: "USD",
-            }).format(value)
-          }
+          isCurrency
         />
       </BadgeContainer>
 
       <BadgeContainer label="With Icons">
-        <StatBreakdownCard
-          title="Browser Distribution"
-          data={withIconsData}
-          formatter={(value) => new Intl.NumberFormat("en-US").format(value)}
-        />
+        <StatBreakdownCard title="Browser Distribution" data={withIconsData} />
       </BadgeContainer>
     </div>
   );
