@@ -1,46 +1,27 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import posthog from "posthog-js";
+import { PostHogProvider } from "posthog-js/react";
 import { useEffect } from "react";
+import { isProd } from "../env";
 
-const posthogHost = "https://a.thirdweb.com";
-const apiKey = "phc_hKK4bo8cHZrKuAVXfXGpfNSLSJuucUnguAgt2j6dgSV";
+const NEXT_PUBLIC_POSTHOG_API_KEY = process.env.NEXT_PUBLIC_POSTHOG_API_KEY;
 
-// Check that PostHog is client-side (used to handle Next.js SSR)
-if (typeof window !== "undefined" && process.env.NODE_ENV !== "development") {
-  posthog.init(apiKey, {
-    api_host: posthogHost,
-    // Enable debug mode in development
-    // loaded: (posthog) => {
-    // 	if (process.env.NODE_ENV === "development") {
-    // 		posthog.debug();
-    // 	}
-    // },
-  });
-}
-
-// Track pageviews
-export function PosthogPageView() {
-  const pathname = usePathname();
-
+export function PHProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   useEffect(() => {
-    if (pathname) {
-      posthog.capture("$pageview", {
-        $current_url: window.origin + pathname,
+    if (NEXT_PUBLIC_POSTHOG_API_KEY && isProd) {
+      posthog.init(NEXT_PUBLIC_POSTHOG_API_KEY, {
+        api_host: "https://a.thirdweb.com",
+        capture_pageview: false,
+        debug: false,
+        disable_session_recording: true,
       });
     }
-  }, [pathname]);
+  }, []);
 
-  return null;
-}
-
-// Render this in the <head> of the page
-export function PosthogHeadSetup() {
-  return (
-    <>
-      <link rel="preconnect" href={posthogHost} />
-      <link rel="dns-prefetch" href={posthogHost} />
-    </>
-  );
+  return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
 }
