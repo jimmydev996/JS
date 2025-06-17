@@ -16,7 +16,7 @@ function SkeletonContainer<T>(props: {
   loadedData?: T;
   skeletonData: T;
   className?: string;
-  render: (data: T, isSkeleton: boolean) => React.ReactNode;
+  render: (data: T) => React.ReactNode;
   style?: React.CSSProperties;
 }) {
   const isLoading = props.loadedData === undefined;
@@ -40,7 +40,6 @@ function SkeletonContainer<T>(props: {
             props.loadedData === undefined
               ? props.skeletonData
               : props.loadedData,
-            !isLoading,
           )}
         </div>
       </div>
